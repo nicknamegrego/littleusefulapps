@@ -1,23 +1,12 @@
-:root{
-  --bg: #f6f8fb;
-  --surface: #ffffff;
-  --text: #182230;
-  --muted: #526072;
-  --border: rgba(24,34,48,.12);
-  --shadow: 0 12px 30px rgba(16, 24, 40, .08);
-  --primary: #1b5fe6;
-  --primary-ink: #ffffff;
-  --radius: 16px;
-  --container: 1080px;
-}
+@import url("./paper.css");
 
-*{ box-sizing: border-box; }
-html, body { height: 100%; }
-body{
-  margin: 0;
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-  color: var(--text);
-  background: var(--bg);
+:root {
+  --bg: var(--paper);
+  --text: var(--ink);
+  --border: var(--rule);
+  --primary: var(--link);
+  --radius: .35rem;
+  --container: 1080px;
 }
 
 a{ color: inherit; text-decoration: none; }
@@ -30,11 +19,6 @@ a:hover{ text-decoration: underline; }
 
 /* Header */
 .site-header{
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255,255,255,.9);
-  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
 .header-inner{
@@ -42,7 +26,8 @@ a:hover{ text-decoration: underline; }
   align-items: center;
   justify-content: space-between;
   padding: 14px 0;
-  gap: 16px;
+  gap: 8px 16px;
+  flex-wrap: wrap;
 }
 
 .crumbs{
@@ -54,9 +39,9 @@ a:hover{ text-decoration: underline; }
 .crumb-link{
   color: var(--primary);
   font-weight: 600;
-  white-space: nowrap;
+
 }
-.crumb-sep{ color: rgba(24,34,48,.35); }
+.crumb-sep{ color: var(--muted); }
 
 .brand{
   display: inline-flex;
@@ -69,7 +54,6 @@ a:hover{ text-decoration: underline; }
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  box-shadow: 0 6px 16px rgba(16, 24, 40, .12);
 }
 .brand-name{
   font-weight: 700;
@@ -83,17 +67,14 @@ a:hover{ text-decoration: underline; }
   gap: 18px;
 }
 .nav a{
-  color: rgba(24,34,48,.75);
+  color: var(--muted);
   font-weight: 600;
   text-decoration: none;
 }
-.nav a:hover{ color: rgba(24,34,48,1); text-decoration: underline; }
+.nav a:hover{ color: var(--ink); text-decoration: underline; }
 
 /* Hero */
 .hero{
-  background:
-    radial-gradient(900px 260px at 25% 10%, rgba(27,95,230,.10), rgba(27,95,230,0)),
-    radial-gradient(900px 260px at 90% 5%, rgba(27,95,230,.08), rgba(27,95,230,0));
   border-bottom: 1px solid var(--border);
 }
 
@@ -130,15 +111,14 @@ a:hover{ text-decoration: underline; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
+  border-radius: var(--radius);
   padding: 12px 16px;
   font-weight: 700;
   border: 1px solid var(--border);
   background: var(--surface);
   text-decoration: none !important;
-  box-shadow: 0 10px 24px rgba(16,24,40,.07);
 }
-.btn:hover{ transform: translateY(-1px); }
+.btn:hover{ background: var(--sage); text-decoration: underline !important; }
 
 .btn-ghost{
   background: rgba(255,255,255,.65);
@@ -150,23 +130,15 @@ a:hover{ text-decoration: underline; }
   width: auto;
   display: block;
   border-radius: 10px;
-  box-shadow: 0 10px 24px rgba(16,24,40,.10);
 }
 
 .fineprint{
   margin: 8px 0 0;
-  color: rgba(24,34,48,.68);
+  color: var(--muted);
   font-weight: 600;
   font-size: 13px;
 }
-.dot{ margin: 0 6px; color: rgba(24,34,48,.35); }
-
-.tip{
-  margin: 14px 0 0;
-  color: rgba(24,34,48,.55);
-  font-size: 13px;
-  max-width: 52ch;
-}
+.dot{ margin: 0 6px; color: var(--muted); }
 
 .hero-media{
   display: flex;
@@ -175,8 +147,7 @@ a:hover{ text-decoration: underline; }
 .feature-graphic{
   width: min(520px, 100%);
   height: auto;
-  border-radius: 18px;
-  box-shadow: var(--shadow);
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
 }
@@ -202,7 +173,6 @@ a:hover{ text-decoration: underline; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px 18px 16px;
-  box-shadow: 0 10px 24px rgba(16,24,40,.06);
 }
 .card h3{
   margin: 0 0 8px;
@@ -215,7 +185,6 @@ a:hover{ text-decoration: underline; }
 }
 
 .section-muted{
-  background: rgba(255,255,255,.55);
   border-top: 1px solid var(--border);
 }
 .text-link{
@@ -230,19 +199,19 @@ a:hover{ text-decoration: underline; }
 /* Footer */
 .site-footer{
   border-top: 1px solid var(--border);
-  background: rgba(255,255,255,.75);
 }
 .footer-inner{
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 14px;
+  flex-wrap: wrap;
   padding: 18px 0;
-  color: rgba(24,34,48,.7);
+  color: var(--muted);
   font-weight: 600;
   font-size: 13px;
 }
-.footer-right a{ color: rgba(24,34,48,.7); text-decoration: none; }
+.footer-right a{ color: var(--muted); text-decoration: none; }
 .footer-right a:hover{ text-decoration: underline; }
 
 /* Responsive */
@@ -262,3 +231,29 @@ a:hover{ text-decoration: underline; }
   .brand-name{ font-size: 14px; }
   .play-badge{ height: 40px; }
 }
+
+/* Long-form pages */
+.legal-page .container {
+  max-width: 70ch;
+  padding-block: 2.25rem 3rem;
+}
+.legal-page h1 { font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.1; margin: 0; }
+.legal-page h2 { margin-block: 1.5rem .35rem; }
+.legal-page p { margin-block: .35rem 1rem; }
+.legal-updated, .legal-footer { color: var(--muted); }
+.legal-footer { border-top: 1px solid var(--rule); padding-top: 1rem; }
+.brand-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.lua-home { color: var(--link); font-weight: 650; }
+
+/* Early access */
+.early-access .subhead { color: var(--muted); }
+.early-access .chip-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+.early-access .chip, .early-access .pill { padding: .25rem .55rem; background: var(--sage); border-radius: var(--radius); font-size: .875rem; }
+.early-access .featured { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper); padding: 1rem; }
+.early-access .featured-top { display: flex; align-items: center; gap: .7rem; }
+.early-access .featured-top .app-icon { width: 2.75rem; height: 2.75rem; }
+.early-access .featured-name { font-weight: 700; }
+.early-access .cta-column { display: grid; gap: .5rem; margin: 1rem 0; }
+.early-access .btn.primary { background: var(--wash); }
+.early-access .small { color: var(--muted); }
+.early-access .small a, .early-access .mini-links a { color: var(--link); text-decoration: underline; overflow-wrap: anywhere; }

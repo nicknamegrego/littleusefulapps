@@ -1,319 +1,153 @@
-/* Base */
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #1f2937;
-  background: #ffffff;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* Layout */
 .container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 20px;
+  width: min(70rem, calc(100% - 3rem));
+  margin-inline: auto;
 }
 
-/* Header */
-.site-header {
-  border-bottom: 1px solid #e5e7eb;
-  background: #fff;
-}
+.site-header { border-block-end: 1px solid var(--rule); }
 
-.header-inner {
+.header-inner, .footer-inner, .nav, .actions {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  height: 64px;
+  gap: .75rem 1.5rem;
 }
 
-.brand-name {
-  font-weight: 600;
+.header-inner, .footer-inner { justify-content: space-between; }
+.header-inner {
+  min-height: 5.5rem;
+  padding-block: .25rem;
+  column-gap: .5rem;
+}
+
+.brand img {
+  display: block;
+  width: 9rem;
+  height: auto;
 }
 
 .nav a {
-  margin-left: 20px;
-  color: #374151;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  padding-block: .55rem;
 }
 
-/* Hero */
-.hero {
-  background: radial-gradient(circle at top, #eef4ff, #ffffff 70%);
-  padding: 64px 0 48px;
-}
+.nav a:hover { text-decoration: underline; }
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 40px;
+  grid-template-columns: 1.1fr .9fr;
   align-items: center;
+  gap: clamp(1.25rem, 5vw, 4.5rem);
+  padding-block: clamp(2.06rem, 4.95vw, 4.54rem);
 }
 
 .hero h1 {
-  font-size: 2.4rem;
-  margin-bottom: 12px;
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 5.4vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: -.04em;
 }
 
 .lead {
-  color: #4b5563;
-  max-width: 520px;
+  max-width: 42ch;
+  margin: 1.2rem 0 1.45rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.16rem);
 }
 
-.cta-row {
-  margin: 20px 0;
+.hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse farthest-side, #000 83%, transparent 100%);
 }
 
-.fineprint {
-  font-size: 0.85rem;
-  color: #6b7280;
-}
+.actions { gap: .6rem .75rem; }
 
-/* Buttons */
 .btn {
-  display: inline-block;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-weight: 500;
-}
-
-.btn-primary {
-  background: #2563eb;
-  color: white;
-}
-
-.btn-ghost {
-  border: 1px solid #d1d5db;
-  margin-left: 10px;
-}
-
-.btn-disabled {
-  background: #e5e7eb;
-  color: #9ca3af;
-}
-
-/* Cards */
-.card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 20px;
-}
-
-.card-kicker {
-  font-size: 0.75rem;
-  color: #2563eb;
-  font-weight: 600;
-}
-
-.card-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-
-.card-subtitle {
-  color: #6b7280;
-  margin-bottom: 12px;
-}
-
-.store-row {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
+  min-height: 44px;
+  padding: .48rem .95rem;
+  border: 1px solid #9e9785;
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .94rem;
+  font-weight: 650;
+  text-decoration: none;
 }
 
-.store-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
+.btn-primary { background: var(--wash); border-color: #a48d50; }
+.btn:hover { background: var(--sage); text-decoration: underline; }
+
+.fineprint, .status, .site-footer { color: var(--muted); font-size: .875rem; }
+.hero .fineprint { margin: 1rem 0 0; }
+
+.section > .container {
+  border-block-start: 1px solid var(--rule);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
 }
 
-.google-play-badge {
-  height: 48px;
+.section h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
 }
 
-/* Sections */
-.section {
-  padding: 64px 0;
-}
-
-.section-muted {
-  background: #f9fafb;
-}
-
-/* Apps */
-.grid-2 {
+.app-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 1.1rem;
 }
 
 .app-card {
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  padding: 16px;
+  max-width: 34rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-block-start: 4px solid #879eac;
+  border-radius: .35rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
 }
-
-.app-card-top {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
+.app-card-top { display: flex; gap: .8rem; align-items: center; }
+.app-card h3 { margin: 0; font-size: 1.22rem; overflow-wrap: anywhere; }
+.app-card p { margin: .5rem 0; }
+.app-card .status { margin: 0; font-weight: 600; }
+.app-card .app-desc { margin-block: .9rem .2rem; }
+.app-card .actions { margin-block: 1rem; }
 
 .app-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
+  width: 3rem;
+  height: 3rem;
+  border-radius: .65rem;
+  flex: none;
 }
 
-.placeholder-icon {
-  width: 40px;
-  height: 40px;
-  background: #e5e7eb;
+.play-badge-link { display: inline-flex; }
+.play-badge { display: block; height: 44px; width: auto; }
+
+.channel {
   display: flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  font-size: 0.75rem;
+  gap: clamp(1rem, 3vw, 2rem);
 }
 
-.app-actions {
-  margin-top: 12px;
-}
+.channel-art { width: clamp(4rem, 12vw, 8rem); height: auto; flex: none; }
+.channel .lead { margin-block: .6rem 1rem; }
+.channel h2 { margin-bottom: 0; }
 
-/* Footer */
-.site-footer {
-  border-top: 1px solid #e5e7eb;
-  padding: 24px 0;
-  font-size: 0.85rem;
-  color: #6b7280;
-}
+.site-footer { border-block-start: 1px solid var(--rule); }
+.footer-inner { padding-block: 1rem; }
 
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* --- Play card layout (prevents badge from exploding) --- */
-.play-card{
-  display:flex;
-  align-items:center;
-  gap:16px;
-  padding:14px;
-  border:1px solid rgba(0,0,0,0.08);
-  border-radius:14px;
-  background:#fff;
-}
-
-.play-app-icon{
-  width:56px;
-  height:56px;
-  border-radius:14px;
-  flex:0 0 auto;
-  object-fit:cover;
-}
-
-.play-card-body{
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-
-.play-card-title{
-  font-weight:700;
-  font-size:14px;
-  line-height:1.2;
-}
-
-.play-card-sub{
-  font-size:13px;
-  color:rgba(17,24,39,0.75);
-  line-height:1.25;
-}
-
-.play-badge-link{
-  display:inline-flex;
-  align-items:center;
-  width:max-content;
-}
-
-.play-badge{
-  display:block;
-  height:44px;      /* <— key: fixed height */
-  width:auto;       /* maintain aspect ratio */
-  max-width:180px;  /* <— key: stops huge badge */
-}
-
-@media (max-width: 880px){
-  .hero-inner{ display:block; }
-  .hero-card{ margin-top:18px; }
-}
-
-@media (max-width: 520px){
-  .play-card{ gap:12px; }
-  .play-badge{ height:40px; max-width:170px; }
-}
-
-/* --- Apps card actions: align Open page + Google Play badge --- */
-.app-actions{
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-}
-
-.app-actions .btn{
-  height: 44px;              /* match badge height */
-  padding: 0 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.app-actions .play-badge-link{
-  display: inline-flex;
-  align-items: center;
-  height: 44px;
-}
-
-.app-actions .play-badge{
-  height: 44px;
-  width: auto;
-  display: block;
-  border-radius: 10px;
-}
-
-/* Mobile: stack cleanly */
-@media (max-width: 520px){
-  .app-actions{
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .app-actions .btn{
-    width: 100%;
-  }
-  .app-actions .play-badge-link{
-    width: 100%;
-  }
-  .app-actions .play-badge{
-    height: 44px;
-  }
-}
-
-
-/* Mobile */
-@media (max-width: 900px) {
-  .hero-inner {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 700px) {
+  .container { width: calc(100% - 2rem); }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { width: min(68%, 20rem); justify-self: center; }
+  .hero-inner { padding-block: 2.06rem 1.24rem; }
+  .nav { column-gap: 1rem; }
+  .channel { align-items: flex-start; }
 }

@@ -1,0 +1,38 @@
+:root {
+  --paper: #fbf8ef;
+  --surface: #fffdf7;
+  --ink: #292a25;
+  --muted: #55574e;
+  --rule: #d7cebc;
+  --link: #35576a;
+  --wash: #efdda2;
+  --sage: #e6eadb;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: "Avenir Next", var(--font-body);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 var(--font-body);
+}
+
+h1, h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: .19em;
+}
+
+a:hover { text-decoration-thickness: .14em; }
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}

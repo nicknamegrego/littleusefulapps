@@ -5,29 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Early Access — Tabfair</title>
   <meta name="description" content="Join Tabfair early access testing (Google Play). Quick steps, clear links." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Little Useful Apps" />
+  <meta property="og:title" content="Early Access — Tabfair" />
+  <meta property="og:description" content="Join Tabfair early access testing (Google Play). Quick steps, clear links." />
+  <meta property="og:url" content="https://littleusefulapps.com/tabfair/early-access.html" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/assets/tabfair.css" />
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/lua-favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/lua-favicon-32.png" />
 </head>
 
-<body>
+<body class="early-access">
   <header class="site-header">
-    <div class="container nav">
+    <div class="container header-inner">
       <a class="brand" href="/">
-        <span class="brand-mark">
-          <img src="/assets/lua-mark-64.png" alt="" aria-hidden="true" />
-        </span>
+        <img class="brand-mark" src="/assets/lua-pencil-mark.png" width="22" height="22" alt="" />
         <span class="brand-name">Little Useful Apps</span>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav">
         <a href="/tabfair/">Tabfair</a>
         <a href="/tabfair/privacy.html">Privacy</a>
         <a href="mailto:support@littleusefulapps.com">Support</a>
@@ -37,7 +35,7 @@
 
   <main>
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="container hero-inner">
 
         <div class="hero-copy">
           <p class="kicker">Tabfair • Early Access</p>
@@ -53,9 +51,9 @@
             <span class="chip">Quick setup</span>
           </div>
 
-          <div class="hero-card" style="box-shadow:none;">
-            <div class="featured" style="padding:16px;">
-              <div class="featured-top" style="padding-bottom:12px;">
+          <div class="hero-card">
+            <div class="featured">
+              <div class="featured-top">
                 <img class="app-icon" src="/assets/tabfair-icon.png" alt="Tabfair app icon" />
                 <div>
                   <div class="featured-name">How to join</div>
@@ -64,13 +62,13 @@
               </div>
 
               <div class="featured-body">
-                <ol class="checklist" style="padding-left:18px; margin:0;">
+                <ol class="checklist">
                   <li><strong>Join the tester group</strong> (Google requirement)</li>
                   <li><strong>Opt in to testing</strong> (turns on install access)</li>
                   <li><strong>Install Tabfair</strong> from Google Play</li>
                 </ol>
 
-                <div class="cta-column" style="margin-top:14px;">
+                <div class="cta-column">
                   <a class="btn primary"
                      href="https://groups.google.com/g/tabfair-testers"
                      target="_blank" rel="noopener">
@@ -90,7 +88,7 @@
                   </a>
                 </div>
 
-                <p class="small" style="margin-top:10px;">
+                <p class="small">
                   If “Install” says you don’t have access yet, finish steps 1–2 first and refresh.
                 </p>
 
@@ -135,7 +133,7 @@
                 <span class="pill">Low-friction</span>
               </div>
 
-              <p class="small" style="margin-top:12px;">
+              <p class="small">
                 Curious what data is collected (spoiler: basically none)? Read the
                 <a href="/tabfair/privacy.html">privacy policy</a>.
               </p>
@@ -148,9 +146,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-row">
+    <div class="container footer-inner">
       <div>© <span id="year"></span> Little Useful Apps</div>
-      <div class="footer-links">
+      <div class="nav">
         <a href="/tabfair/privacy.html">Privacy</a>
         <a href="mailto:support@littleusefulapps.com">Support</a>
       </div>
